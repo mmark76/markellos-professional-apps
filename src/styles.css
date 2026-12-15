@@ -760,17 +760,40 @@ summary::marker {
   }
 
   .header-inner {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .site-header .brand {
+    flex: 1 1 0%;
+    min-width: 0;
+    gap: 8px;
   }
 
   .brand-mark {
-    width: 44px;
-    height: 44px;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
     font-size: 0.82rem;
   }
 
+  .brand-copy {
+    min-width: 0;
+  }
+
   .brand-copy strong {
-    font-size: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .site-header .header-actions {
+    gap: 5px;
+  }
+
+  .site-header .header-actions button {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .brand-copy small,
