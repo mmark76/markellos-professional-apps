@@ -10,6 +10,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(false)
   const [noticeOpen, setNoticeOpen] = useState(false)
   const [analyticsNoticeOpen, setAnalyticsNoticeOpen] = useState(false)
+  const [analyticsSummaryOpen, setAnalyticsSummaryOpen] = useState(false)
   const copy = content[language]
 
   const page = language === 'en'
@@ -141,7 +142,10 @@ function App() {
     } catch {
       // Show the informational notice when local storage is unavailable.
     }
-    const frame = window.requestAnimationFrame(() => setAnalyticsNoticeOpen(true))
+    const frame = window.requestAnimationFrame(() => {
+      if (window.matchMedia('(max-width: 720px)').matches) setAnalyticsSummaryOpen(true)
+      else setAnalyticsNoticeOpen(true)
+    })
     return () => window.cancelAnimationFrame(frame)
   }, [])
 
@@ -152,6 +156,7 @@ function App() {
       // Closing still works for this visit.
     }
     setAnalyticsNoticeOpen(false)
+    setAnalyticsSummaryOpen(false)
   }
 
   const toggleLanguage = () => {
@@ -345,6 +350,15 @@ function App() {
             {page.noticeParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </section>
         </div>
+      )}
+
+      {analyticsSummaryOpen && !analyticsNoticeOpen && (
+        <aside className="analytics-mobile-summary" aria-label={page.analyticsTitle}>
+          <button type="button" onClick={() => setAnalyticsNoticeOpen(true)}>
+            {language === 'el' ? 'Πληροφορίες analytics' : 'Analytics information'}
+          </button>
+          <button type="button" aria-label={page.closeAnalytics} onClick={closeAnalyticsNotice}>×</button>
+        </aside>
       )}
 
       {analyticsNoticeOpen && (
