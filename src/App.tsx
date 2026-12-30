@@ -250,20 +250,19 @@ function App() {
                       <div><h4>{copy.projects.labels.contribution}</h4><p>{project.contribution}</p></div>
                       <div><h4>{copy.projects.labels.safeguards}</h4><p>{project.safeguards}</p></div>
                     </div>
+                    <div className="project-meta">
+                      <div>
+                        <span>{page.technology}</span>
+                        <ul className="tag-list" aria-label={page.technology}>
+                          {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <span>{page.status}</span>
+                        <p>{project.id === 'ntt-certification' ? page.nttStatus : project.status}</p>
+                      </div>
+                    </div>
                   </details>
-
-                  <div className="project-meta">
-                    <div>
-                      <span>{page.technology}</span>
-                      <ul className="tag-list" aria-label={page.technology}>
-                        {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                      </ul>
-                    </div>
-                    <div>
-                      <span>{page.status}</span>
-                      <p>{project.id === 'ntt-certification' ? page.nttStatus : project.status}</p>
-                    </div>
-                  </div>
                 </div>
               </article>
             ))}
