@@ -274,3 +274,21 @@ html.ui-title-one-line .hero-card h1 {
   .footer-top { padding-bottom: 10px; }
   .footer-bottom { padding: 8px 4px; }
 }
+
+/* One public-CV navigation item, with both language PDFs. */
+.main-nav { margin-left: auto; }
+.nav-cv-short { display: none; }
+.public-cv-card { text-align: center; padding: 18px 24px; }
+.public-cv-card h2 { font-size: clamp(1.35rem, 2vw, 2rem); }
+.public-cv-card p { margin: 8px 0 0; color: var(--muted); }
+.public-cv-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.public-cv-buttons .button { min-height: 40px; padding: 8px 16px; }
+@media (max-width: 1050px) { .main-nav { display: flex; } }
+@media (max-width: 700px) {
+  .header-inner { gap: 8px; }
+  .main-nav { flex: 0 0 auto; margin-left: 0; }
+  .main-nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; letter-spacing: 0.02em; }
+  .main-nav a::after { bottom: 3px; }
+  .nav-cv-full { display: none; }
+  .nav-cv-short { display: inline; }
+}

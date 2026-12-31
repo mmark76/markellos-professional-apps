@@ -3,7 +3,10 @@ import { content, type Language } from './content'
 import './styles.css'
 import './notice-modal.css'
 
-const publicCvUrl = 'https://drive.google.com/file/d/1rStT-1HBNTMGJUThcpHNDIZ3ehnzglIF/view'
+const publicCvUrls = {
+  en: '/cv/Markellos-Markides-CV-en.pdf',
+  el: '/cv/Markellos-Markides-CV-el.pdf',
+}
 
 function App() {
   const [language, setLanguage] = useState<Language>('en')
@@ -178,10 +181,7 @@ function App() {
           </a>
 
           <nav className="main-nav" aria-label={page.navLabel}>
-            <a href="#top">{page.nav.home}</a>
-            <a href="#projects">{page.nav.projects}</a>
-            <a href="#process">{page.nav.process}</a>
-            <a href={publicCvUrl} target="_blank" rel="noreferrer">{page.nav.cv}</a>
+            <a href="#public-cv" aria-label={page.cv} title={page.cv}><span className="nav-cv-full">{page.nav.cv}</span><span className="nav-cv-short" aria-hidden="true">CV</span></a>
           </nav>
 
           <div className="header-actions">
@@ -284,6 +284,14 @@ function App() {
             ))}
           </div>
         </section>
+        <section className="container content-card public-cv-card" id="public-cv" aria-labelledby="public-cv-heading">
+          <h2 id="public-cv-heading">{page.cv}</h2>
+          <p>{language === 'en' ? 'Public versions of my CV, without personal contact details or photograph.' : 'Δημόσιες εκδόσεις του βιογραφικού μου, χωρίς προσωπικά στοιχεία επικοινωνίας ή φωτογραφία.'}</p>
+          <div className="public-cv-buttons">
+            <a className="button button-secondary" href={publicCvUrls.en} target="_blank" rel="noopener noreferrer" lang="en">English PDF</a>
+            <a className="button button-secondary" href={publicCvUrls.el} target="_blank" rel="noopener noreferrer" lang="el">Ελληνικά PDF</a>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
@@ -304,7 +312,7 @@ function App() {
 
           <div className="footer-actions">
             <a href="https://markellosecosystem.com/" target="_blank" rel="noreferrer" aria-label="Markellos Ecosystem">M</a>
-            <a href={publicCvUrl} target="_blank" rel="noreferrer" aria-label={page.cv}>CV</a>
+            <a href="#public-cv" aria-label={page.cv}>CV</a>
             <a href="mailto:markellos.markides@gmail.com" aria-label="Email">@</a>
           </div>
 
